@@ -1,0 +1,51 @@
+CREATE DATABASE videojuegos2;
+
+USE videojuegos2;
+
+CREATE TABLE usuarios (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50) NOT NULL,
+    correo VARCHAR(100) NOT NULL UNIQUE,
+    contrasena VARCHAR(255) NOT NULL, -- Usar VARCHAR(255) para contraseñas hasheadas en un entorno real
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE genero (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(50) NOT NULL UNIQUE
+);
+
+INSERT INTO genero (nombre) VALUES
+('Acción'),
+('Aventura'),
+('RPG'),
+('Estrategia'),
+('Deportes'),
+('Disparos'),
+('Carreras'),
+('Simulación'),
+('Plataformas'),
+('Lucha');
+
+CREATE TABLE videojuegos_xbox (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_usuario INT NOT NULL,
+    id_genero INT NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    fecha_alta TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_genero) REFERENCES genero(id)
+);
+
+CREATE TABLE videojuegos_ps2 (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_usuario INT NOT NULL,
+    id_genero INT NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    fecha_alta TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_genero) REFERENCES genero(id)
+);
